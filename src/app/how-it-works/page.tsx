@@ -4,7 +4,7 @@ export default function HowItWorks() {
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
       <header className="max-w-6xl mx-auto px-6 py-6">
-        <Link href="/" className="text-xl font-medium">The Place to Begin</Link>
+        <Link href="/" className="text-xl font-medium">← The Place to Begin</Link>
       </header>
 
       <main className="max-w-3xl mx-auto px-6 py-16">

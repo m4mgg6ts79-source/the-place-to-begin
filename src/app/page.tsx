@@ -1,10 +1,19 @@
 import Link from "next/link";
-import Nav from "@/components/Nav";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
-      <Nav />
+      <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between border-b border-[#E5D9C5]/50">
+        <Link href="/" className="text-xl font-medium">
+          The Place to Begin
+        </Link>
+        <nav className="flex gap-6 text-sm">
+          <Link href="/about" className="hover:underline">About</Link>
+          <Link href="/explore" className="hover:underline">Explore</Link>
+          <Link href="/how-it-works" className="hover:underline">How it works</Link>
+          <Link href="/login" className="hover:underline">Log in</Link>
+        </nav>
+      </header>
 
       <main className="max-w-4xl mx-auto px-6 py-24 text-center">
         <h1 className="text-4xl md:text-6xl font-medium leading-tight mb-6">
