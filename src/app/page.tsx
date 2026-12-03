@@ -10,6 +10,7 @@ export default function Home() {
         <nav className="flex gap-6 text-sm">
           <Link href="/about" className="hover:underline">About</Link>
           <Link href="/explore" className="hover:underline">Explore</Link>
+          <Link href="/how-it-works" className="hover:underline">How it works</Link>
           <Link href="/login" className="hover:underline">Log in</Link>
         </nav>
       </header>
