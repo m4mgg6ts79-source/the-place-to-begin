@@ -1,6 +1,33 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export default function Dashboard() {
+  const [user, setUser] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user);
+      setLoading(false);
+    });
+  }, []);
+
+  if (loading) return <div className="min-h-screen bg-[#F7F1E9]" />;
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-[#F7F1E9] flex items-center justify-center">
+        <div className="text-center">
+          <p className="mb-4">Please log in to view your dashboard.</p>
+          <Link href="/login" className="bg-[#4E5C4B] text-white px-6 py-2 rounded-full">Log in</Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
       <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between border-b border-[#E5D9C5]/50">
