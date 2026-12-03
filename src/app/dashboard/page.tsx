@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import Nav from "@/components/Nav";
 
 export default function Dashboard() {
   const [user, setUser] = useState<any>(null);
@@ -30,21 +31,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
-      <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between border-b border-[#E5D9C5]/50">
-        <Link href="/" className="text-xl font-medium">The Place to Begin</Link>
-        <div className="flex items-center gap-4 text-sm">
-          <Link href="/profile" className="hover:underline">Profile</Link>
-          <button
-            onClick={async () => {
-              await supabase.auth.signOut();
-              window.location.href = "/";
-            }}
-            className="hover:underline"
-          >
-            Log out
-          </button>
-        </div>
-      </header>
+      <Nav />
 
       <main className="max-w-4xl mx-auto px-6 py-12">
         <h1 className="text-3xl font-medium mb-1">Welcome back</h1>
