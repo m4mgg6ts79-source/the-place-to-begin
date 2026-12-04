@@ -22,7 +22,6 @@ function WriteForm() {
       createdAt: new Date().toISOString(),
     };
 
-    // Save to localStorage for now
     const existing = JSON.parse(localStorage.getItem("reflections") || "[]");
     existing.unshift(entry);
     localStorage.setItem("reflections", JSON.stringify(existing));
@@ -107,3 +106,22 @@ export default function WriteReflectionPage() {
               Menu
             </button>
             <div className="absolute right-0 top-full mt-2 w-48 bg-white/95 border border-[#EBDCC4] rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-30 py-2">
+              <a href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Dashboard</a>
+              <a href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Reflect</a>
+              <a href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Activities</a>
+              <a href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Community</a>
+              <a href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Progress</a>
+              <a href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Profile</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-2xl px-6 py-12 lg:py-16">
+        <Suspense fallback={<p className="text-[#4E5C4B]/60">Loading...</p>}>
+          <WriteForm />
+        </Suspense>
+      </main>
+    </div>
+  );
+}
