@@ -16,28 +16,39 @@ export default function ReflectPage() {
   const [message, setMessage] = useState("");
   const [user, setUser] = useState<any>(null);
   const [reflections, setReflections] = useState<Reflection[]>([]);
+  const [loadingList, setLoadingList] = useState(true);
   const supabase = createClient();
   const router = useRouter();
 
+  const loadReflections = async (userId: string) => {
+    setLoadingList(true);
+    const { data, error } = await supabase
+      .from("reflections")
+      .select("id, content, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error(error);
+      setMessage("Could not load list: " + error.message);
+    } else {
+      setReflections(data || []);
+    }
+    setLoadingList(false);
+  };
+
   useEffect(() => {
-    const load = async () => {
+    const init = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
       if (!user) {
         router.push("/login");
         return;
       }
-
-      const { data } = await supabase
-        .from("reflections")
-        .select("id, content, created_at")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-
-      setReflections(data || []);
+      await loadReflections(user.id);
     };
-    load();
-  }, [supabase, router]);
+    init();
+  }, []);
 
   const handleSave = async () => {
     if (!content.trim() || !user) return;
@@ -54,21 +65,17 @@ export default function ReflectPage() {
     } else {
       setMessage("Saved!");
       setContent("");
-      // Refresh the list
-      const { data } = await supabase
-        .from("reflections")
-        .select("id, content, created_at")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-      setReflections(data || []);
+      await loadReflections(user.id);
     }
     setSaving(false);
   };
 
   const handleDelete = async (id: string) => {
     const { error } = await supabase.from("reflections").delete().eq("id", id);
-    if (!error) {
-      setReflections(reflections.filter((r) => r.id !== id));
+    if (error) {
+      setMessage("Delete failed: " + error.message);
+    } else {
+      setReflections((prev) => prev.filter((r) => r.id !== id));
     }
   };
 
@@ -78,6 +85,13 @@ export default function ReflectPage() {
 
   return (
     <div className="max-w-2xl mx-auto p-6">
+      <button
+        onClick={() => router.push("/dashboard")}
+        className="mb-6 text-[#4E5C4B] underline"
+      >
+        ← Back to dashboard
+      </button>
+
       <h1 className="text-3xl font-bold text-[#4E5C4B] mb-6">Reflect</h1>
 
       <textarea
@@ -97,7 +111,8 @@ export default function ReflectPage() {
 
       <div className="mt-10 space-y-4">
         <h2 className="text-xl font-semibold text-[#4E5C4B]">Your reflections</h2>
-        {reflections.length === 0 && (
+        {loadingList && <p>Loading...</p>}
+        {!loadingList && reflections.length === 0 && (
           <p className="text-[#4E5C4B]/70">Nothing saved yet.</p>
         )}
         {reflections.map((r) => (
