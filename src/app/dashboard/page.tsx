@@ -1,18 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-
-const sections = [
-  { title: "Discover yourself", href: "/reflect", description: "Reflect and understand what matters to you." },
-  { title: "Build connections", href: "/community", description: "Share and support others on their journey." },
-  { title: "Find experiences", href: "/activities", description: "Try small new things that bring you alive." },
-  { title: "Explore your ambitions", href: "/explore", description: "Think about direction and next steps." },
-  { title: "Reconnect with the world", href: "/progress", description: "Notice the small steps you’re already taking." },
-  { title: "Look after yourself", href: "/how-it-works", description: "Gentle reminders to care for you." },
-];
 
 export default function DashboardPage() {
   const [user, setUser] = useState<any>(null);
@@ -36,26 +27,92 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
-      <h1 className="text-3xl font-bold text-[#4E5C4B] mb-2">Your dashboard</h1>
-      <p className="text-[#4E5C4B]/80 mb-10">
-        You don’t have to have it all figured out. Pick somewhere to start.
-      </p>
-
-      <div className="grid gap-6 md:grid-cols-2">
-        {sections.map((section) => (
-          <Link
-            key={section.href}
-            href={section.href}
-            className="block p-6 bg-[#F7F1E9] border border-[#EBDCC4] rounded-xl transition-all duration-200 hover:shadow-md hover:-translate-y-1 hover:border-[#C57B57]"
-          >
-            <h2 className="text-xl font-semibold text-[#4E5C4B] underline-offset-4 transition-all hover:underline">
-              {section.title}
-            </h2>
-            <p className="mt-2 text-[#4E5C4B]/80">{section.description}</p>
+    <div className="min-h-screen bg-cream">
+      {/* Top nav */}
+      <header className="border-b border-border/40 bg-cream/95 backdrop-blur-sm sticky top-0 z-20">
+        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <Link href="/dashboard" className="text-olive font-medium text-lg">
+            The Place to Begin
           </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
+          <nav className="hidden sm:flex items-center gap-7 text-sm text-muted">
+            <Link href="/dashboard" className="text-olive font-medium hover:underline underline-offset-4 transition-all hover:-translate-y-0.5">
+              Dashboard
+            </Link>
+            <Link href="/reflect" className="hover:text-olive hover:underline underline-offset-4 transition-all hover:-translate-y-0.5">
+              Reflect
+            </Link>
+            <Link href="/activities" className="hover:text-olive hover:underline underline-offset-4 transition-all hover:-translate-y-0.5">
+              Activities
+            </Link>
+            <Link href="/community" className="hover:text-olive hover:underline underline-offset-4 transition-all hover:-translate-y-0.5">
+              Community
+            </Link>
+            <Link href="/progress" className="hover:text-olive hover:underline underline-offset-4 transition-all hover:-translate-y-0.5">
+              Progress
+            </Link>
+          </nav>
+          <Link href="/profile" className="text-sm text-muted hover:text-olive hover:underline underline-offset-4 transition-all hover:-translate-y-0.5">
+            Profile
+          </Link>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-10 lg:py-14">
+        {/* Welcome */}
+        <div className="mb-10">
+          <h1 className="text-2xl sm:text-3xl text-olive font-medium mb-1">
+            Welcome back
+          </h1>
+          <p className="text-muted">Here’s a gentle place to begin today.</p>
+        </div>
+
+        {/* Main grid: content + side panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
+          {/* Left column */}
+          <div className="space-y-6">
+            {/* Today’s invitation */}
+            <div className="card border-sage/30">
+              <p className="text-sm text-sage font-medium mb-2 tracking-wide">
+                Today’s invitation
+              </p>
+              <h2 className="text-olive text-xl font-medium mb-3 leading-snug">
+                What is one small thing that made you feel more like yourself this week?
+              </h2>
+              <p className="text-muted text-sm mb-6 leading-relaxed">
+                Take a few quiet minutes to notice. There’s no right answer — just an honest one.
+              </p>
+              <Link href="/reflect" className="btn-primary text-sm inline-flex">
+                Reflect on this
+              </Link>
+            </div>
+
+            {/* Quick actions grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Link
+                href="/reflect"
+                className="card text-center hover:border-sage/50 transition-all hover:-translate-y-1 hover:shadow-md"
+              >
+                <p className="text-olive font-medium mb-1 hover:underline underline-offset-4">Reflect</p>
+                <p className="text-xs text-muted">Guided prompts</p>
+              </Link>
+              <Link
+                href="/activities"
+                className="card text-center hover:border-sage/50 transition-all hover:-translate-y-1 hover:shadow-md"
+              >
+                <p className="text-olive font-medium mb-1 hover:underline underline-offset-4">Activities</p>
+                <p className="text-xs text-muted">Small steps</p>
+              </Link>
+              <Link
+                href="/community"
+                className="card text-center hover:border-sage/50 transition-all hover:-translate-y-1 hover:shadow-md"
+              >
+                <p className="text-olive font-medium mb-1 hover:underline underline-offset-4">Community</p>
+                <p className="text-xs text-muted">Share & encourage</p>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right side panel */}
+          <aside className="space-y-5">
+            <div className="card">
+              <h3 
