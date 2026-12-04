@@ -5,15 +5,15 @@ import { useState } from "react";
 
 const popular = [
   {
-    title: "Phone-free walk",
+    title: "Walk with no distractions",
     time: "15 min",
     pillar: "Reconnect with the world",
     why: "Helps you slow down and notice what’s around you.",
     how: [
-      "Leave your phone at home or on silent.",
+      "Go for a walk and put your phone on silent.",
       "Walk somewhere familiar or new.",
       "Notice three things you can see, hear, and feel.",
-      "No need to think about anything else.",
+      "Keep your attention on the walk itself.",
     ],
   },
   {
