@@ -16,7 +16,6 @@ function WriteForm() {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
 
-  // Reset the text box whenever the question changes
   useEffect(() => {
     setResponse("");
     setSaved(false);
@@ -43,7 +42,6 @@ function WriteForm() {
         .insert({
           user_id: user.id,
           question,
-          pillar,
           response: response.trim(),
         });
 
