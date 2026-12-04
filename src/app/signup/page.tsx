@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
+  const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -21,6 +22,9 @@ export default function SignupPage() {
     const { error } = await supabase.auth.signUp({
       email,
       password,
+      options: {
+        data: { first_name: firstName },
+      },
     });
 
     if (error) {
@@ -34,35 +38,47 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F1E9] flex items-center justify-center px-6">
+    <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B] flex items-center justify-center px-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <Link href="/" className="text-[#4E5C4B] font-medium text-xl">
+          <Link href="/" className="font-serif text-2xl tracking-tight">
             The Place to Begin
           </Link>
-          <p className="text-[#4E5C4B]/70 mt-2 text-sm">Start your journey</p>
+          <p className="text-[#4E5C4B]/70 mt-2 text-sm">You just need somewhere to start</p>
         </div>
 
-        <form onSubmit={handleSignup} className="bg-white border border-[#EBDCC4] rounded-2xl p-6 space-y-5">
+        <form onSubmit={handleSignup} className="bg-white/60 border border-[#EBDCC4] rounded-2xl p-6 space-y-5">
           <div>
-            <label className="block text-sm text-[#4E5C4B] mb-1.5">Email</label>
+            <label className="block text-sm font-medium mb-1.5">First name</label>
+            <input
+              type="text"
+              required
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              className="w-full rounded-xl border border-[#EBDCC4] bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/40"
+              placeholder="Alex"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1.5">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-[#EBDCC4] bg-white px-4 py-2.5 text-[#4E5C4B] placeholder:text-[#4E5C4B]/40 focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/50"
+              className="w-full rounded-xl border border-[#EBDCC4] bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/40"
               placeholder="you@example.com"
             />
           </div>
           <div>
-            <label className="block text-sm text-[#4E5C4B] mb-1.5">Password</label>
+            <label className="block text-sm font-medium mb-1.5">Password</label>
             <input
               type="password"
               required
+              minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-[#EBDCC4] bg-white px-4 py-2.5 text-[#4E5C4B] placeholder:text-[#4E5C4B]/40 focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/50"
+              className="w-full rounded-xl border border-[#EBDCC4] bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/40"
               placeholder="••••••••"
             />
           </div>
@@ -76,9 +92,9 @@ export default function SignupPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#4E5C4B] text-[#F7F1E9] rounded-full py-3 font-medium hover:bg-[#3d4a3a] disabled:opacity-60"
+            className="w-full bg-[#4E5C4B] text-[#F7F1E9] rounded-full py-2.5 text-sm font-medium hover:opacity-95 transition disabled:opacity-60"
           >
-            {loading ? "Creating account…" : "Sign up"}
+            {loading ? "Creating account…" : "Create account"}
           </button>
 
           <p className="text-center text-sm text-[#4E5C4B]/70">

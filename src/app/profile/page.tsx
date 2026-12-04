@@ -6,6 +6,13 @@ import { useState } from "react";
 export default function ProfilePage() {
   const [open, setOpen] = useState(false);
 
+  async function handleLogout() {
+    const { createClient } = await import("@/lib/supabase/client");
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    window.location.href = "/login";
+  }
+
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
       <header className="border-b border-[#EBDCC4]/60 bg-[#F7F1E9]/90 backdrop-blur-md sticky top-0 z-20">
@@ -46,7 +53,7 @@ export default function ProfilePage() {
                   <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Progress</Link>
                   <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Profile</Link>
                   <div className="border-t border-[#EBDCC4] my-1" />
-                  <button className="block w-full text-left px-4 py-2 text-sm hover:bg-[#F7F1E9]">
+                  <button onClick={handleLogout} className="block w-full text-left px-4 py-2 text-sm hover:bg-[#F7F1E9]">
                     Logout
                   </button>
                 </div>

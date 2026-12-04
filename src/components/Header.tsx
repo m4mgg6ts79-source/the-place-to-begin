@@ -11,6 +11,13 @@ export default function Header({ active = "" }: { active?: string }) {
       ? "text-base font-medium underline underline-offset-4"
       : "hover:text-[#4E5C4B] hover:underline underline-offset-4";
 
+  async function handleLogout() {
+    const { createClient } = await import("@/lib/supabase/client");
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    window.location.href = "/login";
+  }
+
   return (
     <header className="border-b border-[#EBDCC4]/60 bg-[#F7F1E9]/90 backdrop-blur-md sticky top-0 z-20">
       <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
@@ -48,7 +55,7 @@ export default function Header({ active = "" }: { active?: string }) {
                 <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Progress</Link>
                 <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Profile</Link>
                 <div className="border-t border-[#EBDCC4] my-1" />
-                <button className="block w-full text-left px-4 py-2 text-sm hover:bg-[#F7F1E9]">
+                <button onClick={handleLogout} className="block w-full text-left px-4 py-2 text-sm hover:bg-[#F7F1E9]">
                   Logout
                 </button>
               </div>
