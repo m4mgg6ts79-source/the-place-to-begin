@@ -9,8 +9,8 @@ export default function Nav() {
 
   return (
     <header className="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between border-b border-[#E5D9C5]/50">
-      <Link href="/" className="text-xl font-medium">
-        ← The Place to Begin
+      <Link href="/dashboard" className="text-xl font-medium">
+        The Place to Begin
       </Link>
 
       <div className="relative">
