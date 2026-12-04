@@ -14,6 +14,7 @@ type Reflection = {
 export default function ReflectPage() {
   const [reflections, setReflections] = useState<Reflection[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const load = async () => {
@@ -21,18 +22,20 @@ export default function ReflectPage() {
       const { data: { user } } = await supabase.auth.getUser();
 
       if (!user) {
+        setError("Not logged in");
         setLoading(false);
         return;
       }
 
-      const { data, error } = await supabase
+      const { data, error: fetchError } = await supabase
         .from("reflections")
         .select("id, content, question, created_at")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
-      if (error) {
-        console.error(error);
+      if (fetchError) {
+        console.error(fetchError);
+        setError(fetchError.message);
       } else {
         setReflections(data || []);
       }
@@ -68,6 +71,8 @@ export default function ReflectPage() {
 
         {loading ? (
           <p className="text-[#4E5C4B]/60">Loading...</p>
+        ) : error ? (
+          <p className="text-red-700 text-sm">{error}</p>
         ) : reflections.length === 0 ? (
           <div className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-8 text-center">
             <p className="text-[#4E5C4B]/70 mb-4">You haven’t saved any reflections yet.</p>
