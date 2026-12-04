@@ -4,17 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
-type Reflection = {
-  id: string;
-  content: string;
-  question: string | null;
-  created_at: string;
-};
-
 export default function ReflectPage() {
-  const [reflections, setReflections] = useState<Reflection[]>([]);
+  const [reflections, setReflections] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [userId, setUserId] = useState("");
 
   useEffect(() => {
     const load = async () => {
@@ -27,14 +21,15 @@ export default function ReflectPage() {
         return;
       }
 
+      setUserId(user.id);
+
       const { data, error: fetchError } = await supabase
         .from("reflections")
-        .select("id, content, question, created_at")
+        .select("id, content, created_at")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
       if (fetchError) {
-        console.error(fetchError);
         setError(fetchError.message);
       } else {
         setReflections(data || []);
@@ -69,37 +64,25 @@ export default function ReflectPage() {
           <p className="text-[#4E5C4B]/70">Private notes from your journey.</p>
         </div>
 
+        <div className="mb-6 text-sm bg-white/50 border border-[#EBDCC4] rounded-xl p-4">
+          <p><strong>Logged in user ID:</strong> {userId || "none"}</p>
+          {error && <p className="text-red-700 mt-2"><strong>Error:</strong> {error}</p>}
+          <p className="mt-2"><strong>Rows returned:</strong> {reflections.length}</p>
+        </div>
+
         {loading ? (
           <p className="text-[#4E5C4B]/60">Loading...</p>
-        ) : error ? (
-          <p className="text-red-700 text-sm">{error}</p>
         ) : reflections.length === 0 ? (
           <div className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-8 text-center">
-            <p className="text-[#4E5C4B]/70 mb-4">You haven’t saved any reflections yet.</p>
-            <Link
-              href="/reflect/write"
-              className="inline-flex px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]"
-            >
-              Write one
-            </Link>
+            <p className="text-[#4E5C4B]/70">No reflections found for this user.</p>
           </div>
         ) : (
           <div className="space-y-4">
             {reflections.map((r) => (
-              <div
-                key={r.id}
-                className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-6"
-              >
-                {r.question && (
-                  <p className="text-sm text-[#ABBFA1] font-medium mb-2">{r.question}</p>
-                )}
+              <div key={r.id} className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-6">
                 <p className="text-[#4E5C4B] leading-relaxed whitespace-pre-wrap">{r.content}</p>
                 <p className="text-xs text-[#4E5C4B]/50 mt-4">
-                  {new Date(r.created_at).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })}
+                  {new Date(r.created_at).toLocaleDateString("en-GB")}
                 </p>
               </div>
             ))}
