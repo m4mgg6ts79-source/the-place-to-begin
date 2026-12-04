@@ -62,7 +62,7 @@ function WriteForm() {
   };
 
   const goBack = () => {
-    router.push("/reflect");
+    router.back();
   };
 
   return (
@@ -71,7 +71,7 @@ function WriteForm() {
         onClick={goBack}
         className="text-sm text-[#4E5C4B]/70 hover:text-[#4E5C4B] hover:underline underline-offset-4 mb-6 inline-block"
       >
-        ← Back to prompts
+        ← Back
       </button>
 
       <p className="text-xs uppercase tracking-widest text-[#ABBFA1] font-medium mb-3">
@@ -89,7 +89,7 @@ function WriteForm() {
             onClick={goBack}
             className="inline-flex px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]"
           >
-            Back to prompts
+            Back
           </button>
         </div>
       ) : (
