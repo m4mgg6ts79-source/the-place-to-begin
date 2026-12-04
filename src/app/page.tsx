@@ -35,15 +35,15 @@ export default function HomePage() {
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] hover:shadow-lg transition">
             <h3 className="text-2xl font-medium mb-3">Find purpose</h3>
-            <p className="text-[#5A5A5A]">Get clearer on what matters and what you want from life.</p>
+            <p className="text-[#5A5A5A]">Stop feeling lost. Get clear on what actually matters to you and start moving toward a life that feels meaningful.</p>
           </div>
           <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] hover:shadow-lg transition">
-            <h3 className="text-2xl font-medium mb-3">Look after yourself</h3>
-            <p className="text-[#5A5A5A]">Practical ways to feel healthier and more present day to day.</p>
+            <h3 className="text-2xl font-medium mb-3">Reduce stress</h3>
+            <p className="text-[#5A5A5A]">Quiet the noise. Practical ways to feel calmer, more present, and less overwhelmed by everyday stress.</p>
           </div>
           <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] hover:shadow-lg transition">
-            <h3 className="text-2xl font-medium mb-3">Manage daily life</h3>
-            <p className="text-[#5A5A5A]">Simple approaches that help you feel more in control and less overwhelmed.</p>
+            <h3 className="text-2xl font-medium mb-3">Feel stronger</h3>
+            <p className="text-[#5A5A5A]">Look after your energy, manage your days, and build real momentum in your own life.</p>
           </div>
         </div>
       </section>
