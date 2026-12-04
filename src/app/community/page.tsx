@@ -7,8 +7,12 @@ export default function Community() {
       <Nav />
       <div className="max-w-3xl mx-auto px-6 py-8">
         <Link href="/dashboard" className="text-sm mb-6 inline-block">← Back to Dashboard</Link>
-        <h1 className="text-3xl font-medium mb-6">Community</h1>
-        <p className="text-lg text-[#5A5A5A]">Share and encourage others here.</p>
+        <h1 className="text-3xl font-medium mb-4">Community</h1>
+        <p className="text-lg text-[#5A5A5A] mb-8">A quiet place to share and encourage one another.</p>
+
+        <div className="bg-white p-6 rounded-2xl border border-[#E5D9C5]">
+          <p className="text-[#5A5A5A]">Posts from others will appear here soon.</p>
+        </div>
       </div>
     </div>
   );
