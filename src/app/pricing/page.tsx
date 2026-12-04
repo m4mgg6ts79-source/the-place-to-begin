@@ -115,4 +115,9 @@ export default function PricingPage() {
         </div>
 
         <p className="text-center text-sm text-[#4E5C4B]/50 mt-12">
-          Payments powered by Stripe. Cancel 
+          Payments powered by Stripe. Cancel anytime from your profile.
+        </p>
+      </main>
+    </div>
+  );
+}
