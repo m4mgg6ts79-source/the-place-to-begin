@@ -13,7 +13,10 @@ export default function Nav() {
         The Place to Begin
       </Link>
 
-      <div className="relative">
+      <div 
+        className="relative"
+        onMouseLeave={() => setOpen(false)}
+      >
         <button
           onClick={() => setOpen(!open)}
           className="text-sm border border-[#4E5C4B] px-4 py-2 rounded-full"
