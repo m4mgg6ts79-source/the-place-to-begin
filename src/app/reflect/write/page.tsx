@@ -19,7 +19,7 @@ function WriteForm() {
   return (
     <>
       <Link href="/reflect" className="text-sm text-[#4E5C4B]/70 hover:text-[#4E5C4B] hover:underline underline-offset-4 mb-6 inline-block">
-        ← Back to prompts
+        ← Back to Reflect
       </Link>
 
       <p className="text-xs uppercase tracking-widest text-[#ABBFA1] font-medium mb-3">
@@ -34,7 +34,7 @@ function WriteForm() {
           <p className="font-serif text-xl text-[#4E5C4B] mb-2">Saved</p>
           <p className="text-[#4E5C4B]/70 mb-6">Your reflection is private and stored.</p>
           <Link href="/reflect" className="inline-flex px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]">
-            Back to prompts
+            Back to Reflect
           </Link>
         </div>
       ) : (
