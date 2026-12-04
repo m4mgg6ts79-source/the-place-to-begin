@@ -41,8 +41,8 @@ function WriteForm() {
         .from("reflections")
         .insert({
           user_id: user.id,
+          content: response.trim(),
           question,
-          response: response.trim(),
         });
 
       if (insertError) {
