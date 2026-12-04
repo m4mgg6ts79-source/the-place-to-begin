@@ -26,11 +26,12 @@ export default function Header({ active = "" }: { active?: string }) {
           <Link href="/progress" className={linkClass("progress")}>Progress</Link>
         </nav>
 
-        <div className="relative">
-          <button
-            onClick={() => setOpen(!open)}
-            className="flex items-center gap-1 text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B]"
-          >
+        <div
+          className="relative"
+          onMouseEnter={() => setOpen(true)}
+          onMouseLeave={() => setOpen(false)}
+        >
+          <button className="flex items-center gap-1 text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] py-2">
             Menu
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -38,17 +39,19 @@ export default function Header({ active = "" }: { active?: string }) {
           </button>
 
           {open && (
-            <div className="absolute right-0 mt-2 w-48 bg-white border border-[#EBDCC4] rounded-xl shadow-sm py-2 z-30">
-              <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Dashboard</Link>
-              <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Reflect</Link>
-              <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Activities</Link>
-              <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Community</Link>
-              <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Progress</Link>
-              <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Profile</Link>
-              <div className="border-t border-[#EBDCC4] my-1" />
-              <button className="block w-full text-left px-4 py-2 text-sm hover:bg-[#F7F1E9]">
-                Logout
-              </button>
+            <div className="absolute right-0 top-full pt-2 z-30">
+              <div className="w-48 bg-white border border-[#EBDCC4] rounded-xl shadow-sm py-2">
+                <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Dashboard</Link>
+                <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Reflect</Link>
+                <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Activities</Link>
+                <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Community</Link>
+                <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Progress</Link>
+                <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Profile</Link>
+                <div className="border-t border-[#EBDCC4] my-1" />
+                <button className="block w-full text-left px-4 py-2 text-sm hover:bg-[#F7F1E9]">
+                  Logout
+                </button>
+              </div>
             </div>
           )}
         </div>
