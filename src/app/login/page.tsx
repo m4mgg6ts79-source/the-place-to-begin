@@ -63,7 +63,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-lg border border-[#EBDCC4] bg-white px-4 py-2.5 text-[#4E5C4B] placeholder:text-[#4E5C4B]/40 focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/50"
-              placeholder="••••••••"
+              placeholder="password"
             />
           </div>
 
@@ -78,9 +78,17 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-[#4E5C4B] text-[#F7F1E9] rounded-full py-3 font-medium hover:bg-[#3d4a3a] disabled:opacity-60"
           >
-            {loading ? "Logging in…" : "Log in"}
+            {loading ? "Logging in..." : "Log in"}
           </button>
 
           <p className="text-center text-sm text-[#4E5C4B]/70">
-            Don’t have an account?{" "}
+            Dont have an account?{" "}
             <Link href="/signup" className="text-[#4E5C4B] hover:underline">
+              Sign up
+            </Link>
+          </p>
+        </form>
+      </div>
+    </div>
+  );
+}
