@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, Suspense } from "react";
 
@@ -18,9 +17,9 @@ function WriteForm() {
 
   return (
     <>
-      <Link href="/reflect" className="text-sm text-[#4E5C4B]/70 hover:text-[#4E5C4B] hover:underline underline-offset-4 mb-6 inline-block">
+      <a href="/reflect" className="text-sm text-[#4E5C4B]/70 hover:text-[#4E5C4B] hover:underline underline-offset-4 mb-6 inline-block">
         ← Back to Reflect
-      </Link>
+      </a>
 
       <p className="text-xs uppercase tracking-widest text-[#ABBFA1] font-medium mb-3">
         {pillar}
@@ -33,9 +32,9 @@ function WriteForm() {
         <div className="bg-white/60 border border-[#EBDCC4] rounded-2xl p-8 text-center">
           <p className="font-serif text-xl text-[#4E5C4B] mb-2">Saved</p>
           <p className="text-[#4E5C4B]/70 mb-6">Your reflection is private and stored.</p>
-          <Link href="/reflect" className="inline-flex px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]">
+          <a href="/reflect" className="inline-flex px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]">
             Back to Reflect
-          </Link>
+          </a>
         </div>
       ) : (
         <>
@@ -53,9 +52,9 @@ function WriteForm() {
             >
               Save reflection
             </button>
-            <Link href="/reflect" className="text-sm text-[#4E5C4B]/70 hover:text-[#4E5C4B] hover:underline underline-offset-4">
+            <a href="/reflect" className="text-sm text-[#4E5C4B]/70 hover:text-[#4E5C4B] hover:underline underline-offset-4">
               Cancel
-            </Link>
+            </a>
           </div>
         </>
       )}
@@ -68,27 +67,27 @@ export default function WriteReflectionPage() {
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
       <header className="border-b border-[#EBDCC4]/60 bg-[#F7F1E9]/90 backdrop-blur-md sticky top-0 z-20">
         <div className="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between">
-          <Link href="/dashboard" className="font-serif text-xl tracking-tight">
+          <a href="/dashboard" className="font-serif text-xl tracking-tight">
             The Place to Begin
-          </Link>
+          </a>
           <nav className="hidden md:flex items-center gap-8 text-sm">
-            <Link href="/dashboard" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Dashboard</Link>
-            <Link href="/reflect" className="text-[#4E5C4B] font-medium underline underline-offset-4">Reflect</Link>
-            <Link href="/activities" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Activities</Link>
-            <Link href="/community" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Community</Link>
-            <Link href="/progress" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Progress</Link>
+            <a href="/dashboard" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Dashboard</a>
+            <a href="/reflect" className="text-[#4E5C4B] font-medium underline underline-offset-4">Reflect</a>
+            <a href="/activities" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Activities</a>
+            <a href="/community" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Community</a>
+            <a href="/progress" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">Progress</a>
           </nav>
           <div className="relative group">
             <button className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
               Menu
             </button>
             <div className="absolute right-0 top-full mt-2 w-48 bg-white/95 border border-[#EBDCC4] rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-30 py-2">
-              <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Dashboard</Link>
-              <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Reflect</Link>
-              <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Activities</Link>
-              <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Community</Link>
-              <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Progress</Link>
-              <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Profile</Link>
+              <a href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Dashboard</a>
+              <a href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Reflect</a>
+              <a href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Activities</a>
+              <a href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Community</a>
+              <a href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Progress</a>
+              <a href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Profile</a>
             </div>
           </div>
         </div>
