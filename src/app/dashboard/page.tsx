@@ -18,7 +18,7 @@ export default function DashboardPage() {
           <Link href="/profile" className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B]">Profile</Link>
         </div>
       </header>
-
+<Link href="/pricing" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4">Pricing</Link>
       <main className="mx-auto max-w-6xl px-6 py-10 lg:py-14">
         <div className="mb-10">
           <h1 className="text-2xl sm:text-3xl font-serif text-[#4E5C4B] mb-1">Welcome back</h1>
