@@ -37,13 +37,19 @@ export default function ReflectPage() {
           </Link>
           <nav className="hidden sm:flex items-center gap-7 text-sm text-muted">
             <Link href="/dashboard" className="hover:text-olive transition-colors">Dashboard</Link>
-            <Link href="/reflect" className="text-olive font-medium">Menu</Link>
+            <Link href="/reflect" className="text-olive font-medium">Reflect</Link>
             <Link href="/activities" className="hover:text-olive transition-colors">Activities</Link>
             <Link href="/community" className="hover:text-olive transition-colors">Community</Link>
+            <Link href="/progress" className="hover:text-olive transition-colors">Progress</Link>
           </nav>
-          <Link href="/dashboard" className="text-sm text-muted hover:text-olive">
-            ← Back
-          </Link>
+          <div className="flex items-center gap-4">
+            <button className="text-sm text-olive font-medium hover:underline underline-offset-4">
+              Menu
+            </button>
+            <Link href="/dashboard" className="text-sm text-muted hover:text-olive">
+              ← Back
+            </Link>
+          </div>
         </div>
       </header>
 
