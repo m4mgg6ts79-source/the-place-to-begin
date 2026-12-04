@@ -29,24 +29,34 @@ const prompts = [
 
 export default function ReflectPage() {
   return (
-    <div className="min-h-screen bg-cream">
-      <header className="border-b border-border/40 bg-cream/95 backdrop-blur-sm sticky top-0 z-20">
-        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-olive font-medium text-lg">
+    <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
+      <header className="border-b border-[#EBDCC4]/60 bg-[#F7F1E9]/90 backdrop-blur-md sticky top-0 z-20">
+        <div className="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between">
+          <Link href="/dashboard" className="font-serif text-xl tracking-tight text-[#4E5C4B]">
             The Place to Begin
           </Link>
-          <nav className="hidden sm:flex items-center gap-7 text-sm text-muted">
-            <Link href="/dashboard" className="hover:text-olive transition-colors">Dashboard</Link>
-            <Link href="/reflect" className="text-olive font-medium">Reflect</Link>
-            <Link href="/activities" className="hover:text-olive transition-colors">Activities</Link>
-            <Link href="/community" className="hover:text-olive transition-colors">Community</Link>
-            <Link href="/progress" className="hover:text-olive transition-colors">Progress</Link>
+          <nav className="hidden md:flex items-center gap-8 text-sm">
+            <Link href="/dashboard" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
+              Dashboard
+            </Link>
+            <Link href="/reflect" className="text-[#4E5C4B] font-medium underline underline-offset-4">
+              Reflect
+            </Link>
+            <Link href="/activities" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
+              Activities
+            </Link>
+            <Link href="/community" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
+              Community
+            </Link>
+            <Link href="/progress" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
+              Progress
+            </Link>
           </nav>
-          <div className="flex items-center gap-4">
-            <button className="text-sm text-olive font-medium hover:underline underline-offset-4">
+          <div className="flex items-center gap-5">
+            <button className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
               Menu
             </button>
-            <Link href="/dashboard" className="text-sm text-muted hover:text-olive">
+            <Link href="/dashboard" className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
               ← Back
             </Link>
           </div>
@@ -55,8 +65,10 @@ export default function ReflectPage() {
 
       <main className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
         <div className="max-w-2xl mb-12">
-          <h1 className="text-3xl text-olive font-medium mb-3">Reflect</h1>
-          <p className="text-muted leading-relaxed">
+          <h1 className="font-serif text-3xl sm:text-4xl text-[#4E5C4B] tracking-tight mb-3">
+            Reflect
+          </h1>
+          <p className="text-[#4E5C4B]/70 text-lg leading-relaxed">
             Gentle prompts to help you notice what matters. Everything you write is private by default.
           </p>
         </div>
@@ -65,15 +77,15 @@ export default function ReflectPage() {
           {prompts.map((item) => (
             <div
               key={item.question}
-              className="card group hover:border-sage/50 transition-all duration-200 hover:-translate-y-0.5"
+              className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-7 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
-              <p className="text-xs text-sage font-medium tracking-wide mb-3 uppercase">
+              <p className="text-xs uppercase tracking-widest text-[#ABBFA1] font-medium mb-3">
                 {item.pillar}
               </p>
-              <h2 className="text-olive font-medium text-lg mb-5 leading-snug">
+              <h2 className="font-serif text-xl text-[#4E5C4B] leading-snug mb-5">
                 {item.question}
               </h2>
-              <button className="text-sm text-olive/80 group-hover:text-olive inline-flex items-center gap-1.5 transition-colors">
+              <button className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] inline-flex items-center gap-1.5 transition-colors">
                 Write a response
                 <span>→</span>
               </button>
