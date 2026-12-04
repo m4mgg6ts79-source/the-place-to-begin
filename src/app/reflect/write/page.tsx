@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 function WriteForm() {
@@ -15,6 +15,13 @@ function WriteForm() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+
+  // Reset the text box whenever the question changes
+  useEffect(() => {
+    setResponse("");
+    setSaved(false);
+    setError("");
+  }, [question]);
 
   const handleSave = async () => {
     if (!response.trim()) return;
@@ -42,7 +49,7 @@ function WriteForm() {
 
       if (insertError) {
         console.error(insertError);
-        setError("Could not save. Please try again.");
+        setError(insertError.message || "Could not save. Please try again.");
         setSaving(false);
         return;
       }
