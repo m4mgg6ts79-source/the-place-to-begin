@@ -34,16 +34,16 @@ export default function HomePage() {
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] hover:shadow-lg transition">
-            <h3 className="text-2xl font-medium mb-3">Discover yourself</h3>
-            <p className="text-[#5A5A5A]">Get clearer on what matters to you and what you want from life.</p>
+            <h3 className="text-2xl font-medium mb-3">Find purpose</h3>
+            <p className="text-[#5A5A5A]">Get clearer on what matters and what you want from life.</p>
           </div>
           <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] hover:shadow-lg transition">
-            <h3 className="text-2xl font-medium mb-3">Explore possibilities</h3>
-            <p className="text-[#5A5A5A]">Try new ways of looking after yourself and managing everyday life.</p>
+            <h3 className="text-2xl font-medium mb-3">Look after yourself</h3>
+            <p className="text-[#5A5A5A]">Practical ways to feel healthier and more present day to day.</p>
           </div>
           <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] hover:shadow-lg transition">
-            <h3 className="text-2xl font-medium mb-3">Find your direction</h3>
-            <p className="text-[#5A5A5A]">Build a clearer sense of purpose and what feels meaningful to you.</p>
+            <h3 className="text-2xl font-medium mb-3">Manage daily life</h3>
+            <p className="text-[#5A5A5A]">Simple approaches that help you feel more in control and less overwhelmed.</p>
           </div>
         </div>
       </section>
