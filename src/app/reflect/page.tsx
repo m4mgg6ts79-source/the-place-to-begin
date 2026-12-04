@@ -10,6 +10,24 @@ type Reflection = {
   created_at: string;
 };
 
+const dailyPrompts = [
+  "Name 5 things you’re grateful for today.",
+  "What’s one small thing that made you smile recently?",
+  "How are you feeling right now, in one or two words?",
+  "What’s something you did today that you’re proud of?",
+  "Name 3 things that are going well in your life at the moment.",
+  "What would make today feel a little better?",
+  "Who or what are you thankful for right now?",
+  "What’s one thing you can let go of today?",
+  "Describe a moment from this week that felt meaningful.",
+  "What are you looking forward to?",
+  "Name 5 things you can see, hear or feel around you right now.",
+  "What’s one kind thing you can do for yourself today?",
+  "What matters most to you at the moment?",
+  "Write about a small win from the last few days.",
+  "How can you be a little kinder to yourself today?",
+];
+
 export default function ReflectPage() {
   const [content, setContent] = useState("");
   const [saving, setSaving] = useState(false);
@@ -17,8 +35,17 @@ export default function ReflectPage() {
   const [user, setUser] = useState<any>(null);
   const [reflections, setReflections] = useState<Reflection[]>([]);
   const [loadingList, setLoadingList] = useState(true);
+  const [todayPrompt, setTodayPrompt] = useState("");
   const supabase = createClient();
   const router = useRouter();
+
+  useEffect(() => {
+    // Pick a prompt based on the day of the year so it changes daily
+    const dayOfYear = Math.floor(
+      (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
+    );
+    setTodayPrompt(dailyPrompts[dayOfYear % dailyPrompts.length]);
+  }, []);
 
   const loadReflections = async (userId: string) => {
     setLoadingList(true);
@@ -29,7 +56,6 @@ export default function ReflectPage() {
       .order("created_at", { ascending: false });
 
     if (error) {
-      console.error(error);
       setMessage("Could not load list: " + error.message);
     } else {
       setReflections(data || []);
@@ -92,12 +118,13 @@ export default function ReflectPage() {
         ← Back to dashboard
       </button>
 
-      <h1 className="text-3xl font-bold text-[#4E5C4B] mb-6">Reflect</h1>
+      <h1 className="text-3xl font-bold text-[#4E5C4B] mb-2">Reflect</h1>
+      <p className="text-[#4E5C4B]/80 mb-6">{todayPrompt}</p>
 
       <textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        placeholder="What’s on your mind today?"
+        placeholder="Write as much or as little as you like…"
         className="w-full h-40 p-4 border border-[#EBDCC4] rounded-lg bg-[#F7F1E9] focus:outline-none focus:ring-2 focus:ring-[#C57B57]"
       />
       <button
