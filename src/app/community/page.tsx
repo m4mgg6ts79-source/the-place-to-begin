@@ -48,12 +48,26 @@ export default function CommunityPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8">
           <div>
             <h1 className="text-3xl font-serif mb-2">Community</h1>
             <p className="text-[#4E5C4B]/70 max-w-md">
               A supportive space to share small steps and encourage one another. Kindness only.
             </p>
+          </div>
+        </div>
+
+        {/* Small share box */}
+        <div className="bg-white/60 border border-[#EBDCC4] rounded-2xl p-4 mb-8 max-w-2xl">
+          <textarea
+            placeholder="What's on your mind?"
+            className="w-full bg-transparent text-sm text-[#4E5C4B] placeholder:text-[#4E5C4B]/40 resize-none focus:outline-none"
+            rows={2}
+          />
+          <div className="flex justify-end mt-2">
+            <button className="bg-[#4E5C4B] text-[#F7F1E9] rounded-full px-4 py-1.5 text-sm">
+              Share
+            </button>
           </div>
         </div>
 
