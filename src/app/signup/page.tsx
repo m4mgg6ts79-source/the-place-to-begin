@@ -2,41 +2,92 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
-export default function Signup() {
+export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  const handleSignup = async (e: React.FormEvent) => {
+  async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
-    const { error } = await supabase.auth.signUp({ email, password });
-    if (error) setMessage(error.message);
-    else setMessage("Check your email to confirm your account.");
-  };
+    setLoading(true);
+    setError(null);
+
+    const supabase = createClient();
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+    });
+
+    if (error) {
+      setError(error.message);
+      setLoading(false);
+      return;
+    }
+
+    router.push("/dashboard");
+    router.refresh();
+  }
 
   return (
-    <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B] flex items-center justify-center px-6">
-      <div className="w-full max-w-md bg-white p-8 rounded-2xl border border-[#E5D9C5]">
-        <h1 className="text-2xl font-medium mb-6">Begin your journey</h1>
-        <form onSubmit={handleSignup} className="space-y-4">
+    <div className="min-h-screen bg-[#F7F1E9] flex items-center justify-center px-6">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-10">
+          <Link href="/" className="text-[#4E5C4B] font-medium text-xl">
+            The Place to Begin
+          </Link>
+          <p className="text-[#4E5C4B]/70 mt-2 text-sm">Start your journey</p>
+        </div>
+
+        <form onSubmit={handleSignup} className="bg-white border border-[#EBDCC4] rounded-2xl p-6 space-y-5">
           <div>
-            <label className="block text-sm mb-1">Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border rounded-lg px-4 py-2" required />
+            <label className="block text-sm text-[#4E5C4B] mb-1.5">Email</label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-lg border border-[#EBDCC4] bg-white px-4 py-2.5 text-[#4E5C4B] placeholder:text-[#4E5C4B]/40 focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/50"
+              placeholder="you@example.com"
+            />
           </div>
           <div>
-            <label className="block text-sm mb-1">Password</label>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border rounded-lg px-4 py-2" required />
+            <label className="block text-sm text-[#4E5C4B] mb-1.5">Password</label>
+            <input
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-lg border border-[#EBDCC4] bg-white px-4 py-2.5 text-[#4E5C4B] placeholder:text-[#4E5C4B]/40 focus:outline-none focus:ring-2 focus:ring-[#ABBFA1]/50"
+              placeholder="••••••••"
+            />
           </div>
-          <button type="submit" className="w-full bg-[#4E5C4B] text-white py-2.5 rounded-lg">
-            Create account
+
+          {error && (
+            <p className="text-sm text-[#C57B57] bg-[#C57B57]/10 px-3 py-2 rounded-lg">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-[#4E5C4B] text-[#F7F1E9] rounded-full py-3 font-medium hover:bg-[#3d4a3a] disabled:opacity-60"
+          >
+            {loading ? "Creating account…" : "Sign up"}
           </button>
+
+          <p className="text-center text-sm text-[#4E5C4B]/70">
+            Already have an account?{" "}
+            <Link href="/login" className="text-[#4E5C4B] hover:underline">
+              Log in
+            </Link>
+          </p>
         </form>
-        {message && <p className="mt-4 text-sm text-center">{message}</p>}
-        <p className="mt-6 text-center text-sm">
-          Already have an account? <Link href="/login" className="underline">Sign in</Link>
-        </p>
       </div>
     </div>
   );
