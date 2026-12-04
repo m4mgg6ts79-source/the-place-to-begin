@@ -4,11 +4,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
+type Reflection = {
+  id: string;
+  content: string;
+  created_at: string;
+};
+
 export default function ReflectPage() {
-  const [reflections, setReflections] = useState<any[]>([]);
+  const [reflections, setReflections] = useState<Reflection[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const [userId, setUserId] = useState("");
 
   useEffect(() => {
     const load = async () => {
@@ -16,23 +20,18 @@ export default function ReflectPage() {
       const { data: { user } } = await supabase.auth.getUser();
 
       if (!user) {
-        setError("Not logged in");
         setLoading(false);
         return;
       }
 
-      setUserId(user.id);
-
-      const { data, error: fetchError } = await supabase
+      const { data, error } = await supabase
         .from("reflections")
         .select("id, content, created_at")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false });
 
-      if (fetchError) {
-        setError(fetchError.message);
-      } else {
-        setReflections(data || []);
+      if (!error && data) {
+        setReflections(data);
       }
       setLoading(false);
     };
@@ -59,30 +58,39 @@ export default function ReflectPage() {
       </header>
 
       <main className="mx-auto max-w-3xl px-6 py-12 lg:py-16">
-        <div className="mb-10">
-          <h1 className="text-3xl sm:text-4xl font-serif text-[#4E5C4B] mb-2">Your reflections</h1>
-          <p className="text-[#4E5C4B]/70">Private notes from your journey.</p>
-        </div>
-
-        <div className="mb-6 text-sm bg-white/50 border border-[#EBDCC4] rounded-xl p-4">
-          <p><strong>Logged in user ID:</strong> {userId || "none"}</p>
-          {error && <p className="text-red-700 mt-2"><strong>Error:</strong> {error}</p>}
-          <p className="mt-2"><strong>Rows returned:</strong> {reflections.length}</p>
+        <div className="mb-10 flex items-end justify-between">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-serif text-[#4E5C4B] mb-2">Your reflections</h1>
+            <p className="text-[#4E5C4B]/70">Private notes from your journey.</p>
+          </div>
+          <Link
+            href="/reflect/write"
+            className="px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]"
+          >
+            New reflection
+          </Link>
         </div>
 
         {loading ? (
           <p className="text-[#4E5C4B]/60">Loading...</p>
         ) : reflections.length === 0 ? (
           <div className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-8 text-center">
-            <p className="text-[#4E5C4B]/70">No reflections found for this user.</p>
+            <p className="text-[#4E5C4B]/70">You haven’t saved any reflections yet.</p>
           </div>
         ) : (
           <div className="space-y-4">
             {reflections.map((r) => (
-              <div key={r.id} className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-6">
+              <div
+                key={r.id}
+                className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-6"
+              >
                 <p className="text-[#4E5C4B] leading-relaxed whitespace-pre-wrap">{r.content}</p>
                 <p className="text-xs text-[#4E5C4B]/50 mt-4">
-                  {new Date(r.created_at).toLocaleDateString("en-GB")}
+                  {new Date(r.created_at).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
                 </p>
               </div>
             ))}
