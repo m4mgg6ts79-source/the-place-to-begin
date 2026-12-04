@@ -1,165 +1,80 @@
-"use client";
+import Link from "next/link";
 
-import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
-
-type Reflection = {
-  id: string;
-  content: string;
-  created_at: string;
-};
-
-const dailyPrompts = [
-  "Name 5 things you’re grateful for today.",
-  "What’s one small thing that made you smile recently?",
-  "How are you feeling right now, in one or two words?",
-  "What’s something you did today that you’re proud of?",
-  "Name 3 things that are going well in your life at the moment.",
-  "What would make today feel a little better?",
-  "Who or what are you thankful for right now?",
-  "What’s one thing you can let go of today?",
-  "Describe a moment from this week that felt meaningful.",
-  "What are you looking forward to?",
-  "Name 5 things you can see, hear or feel around you right now.",
-  "What’s one kind thing you can do for yourself today?",
-  "What matters most to you at the moment?",
-  "Write about a small win from the last few days.",
-  "How can you be a little kinder to yourself today?",
+const prompts = [
+  {
+    pillar: "Discover yourself",
+    question: "What is one value that feels especially important to you right now?",
+  },
+  {
+    pillar: "Build connections",
+    question: "Who in your life helps you feel more like yourself?",
+  },
+  {
+    pillar: "Find experiences",
+    question: "When was the last time you felt fully alive? What were you doing?",
+  },
+  {
+    pillar: "Explore your ambitions",
+    question: "If you could spend more time on one thing, what would it be?",
+  },
+  {
+    pillar: "Reconnect with the world",
+    question: "Where do you feel most at peace outdoors?",
+  },
+  {
+    pillar: "Look after yourself",
+    question: "What is one small way you could be kinder to yourself this week?",
+  },
 ];
 
 export default function ReflectPage() {
-  const [content, setContent] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
-  const [user, setUser] = useState<any>(null);
-  const [reflections, setReflections] = useState<Reflection[]>([]);
-  const [loadingList, setLoadingList] = useState(true);
-  const [todayPrompt, setTodayPrompt] = useState("");
-  const supabase = createClient();
-  const router = useRouter();
-
-  useEffect(() => {
-    // Pick a prompt based on the day of the year so it changes daily
-    const dayOfYear = Math.floor(
-      (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
-    );
-    setTodayPrompt(dailyPrompts[dayOfYear % dailyPrompts.length]);
-  }, []);
-
-  const loadReflections = async (userId: string) => {
-    setLoadingList(true);
-    const { data, error } = await supabase
-      .from("reflections")
-      .select("id, content, created_at")
-      .eq("user_id", userId)
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      setMessage("Could not load list: " + error.message);
-    } else {
-      setReflections(data || []);
-    }
-    setLoadingList(false);
-  };
-
-  useEffect(() => {
-    const init = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      setUser(user);
-      if (!user) {
-        router.push("/login");
-        return;
-      }
-      await loadReflections(user.id);
-    };
-    init();
-  }, []);
-
-  const handleSave = async () => {
-    if (!content.trim() || !user) return;
-    setSaving(true);
-    setMessage("");
-
-    const { error } = await supabase.from("reflections").insert({
-      user_id: user.id,
-      content: content.trim(),
-    });
-
-    if (error) {
-      setMessage("Error: " + error.message);
-    } else {
-      setMessage("Saved!");
-      setContent("");
-      await loadReflections(user.id);
-    }
-    setSaving(false);
-  };
-
-  const handleDelete = async (id: string) => {
-    const { error } = await supabase.from("reflections").delete().eq("id", id);
-    if (error) {
-      setMessage("Delete failed: " + error.message);
-    } else {
-      setReflections((prev) => prev.filter((r) => r.id !== id));
-    }
-  };
-
-  if (!user) {
-    return <div className="p-8 text-center">Loading...</div>;
-  }
-
   return (
-    <div className="max-w-2xl mx-auto p-6">
-      <button
-        onClick={() => router.push("/dashboard")}
-        className="mb-6 text-[#4E5C4B] underline"
-      >
-        ← Back to dashboard
-      </button>
+    <div className="min-h-screen bg-cream">
+      <header className="border-b border-border/40 bg-cream/95 backdrop-blur-sm sticky top-0 z-20">
+        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <Link href="/dashboard" className="text-olive font-medium text-lg">
+            The Place to Begin
+          </Link>
+          <nav className="hidden sm:flex items-center gap-7 text-sm text-muted">
+            <Link href="/dashboard" className="hover:text-olive transition-colors">Dashboard</Link>
+            <Link href="/reflect" className="text-olive font-medium">Menu</Link>
+            <Link href="/activities" className="hover:text-olive transition-colors">Activities</Link>
+            <Link href="/community" className="hover:text-olive transition-colors">Community</Link>
+          </nav>
+          <Link href="/dashboard" className="text-sm text-muted hover:text-olive">
+            ← Back
+          </Link>
+        </div>
+      </header>
 
-      <h1 className="text-3xl font-bold text-[#4E5C4B] mb-2">Reflect</h1>
-      <p className="text-[#4E5C4B]/80 mb-6">{todayPrompt}</p>
+      <main className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
+        <div className="max-w-2xl mb-12">
+          <h1 className="text-3xl text-olive font-medium mb-3">Reflect</h1>
+          <p className="text-muted leading-relaxed">
+            Gentle prompts to help you notice what matters. Everything you write is private by default.
+          </p>
+        </div>
 
-      <textarea
-        value={content}
-        onChange={(e) => setContent(e.target.value)}
-        placeholder="Write as much or as little as you like…"
-        className="w-full h-40 p-4 border border-[#EBDCC4] rounded-lg bg-[#F7F1E9] focus:outline-none focus:ring-2 focus:ring-[#C57B57]"
-      />
-      <button
-        onClick={handleSave}
-        disabled={saving || !content.trim()}
-        className="mt-4 px-6 py-3 bg-[#4E5C4B] text-white rounded-lg disabled:opacity-50"
-      >
-        {saving ? "Saving..." : "Save reflection"}
-      </button>
-      {message && <p className="mt-4 text-[#4E5C4B]">{message}</p>}
-
-      <div className="mt-10 space-y-4">
-        <h2 className="text-xl font-semibold text-[#4E5C4B]">Your reflections</h2>
-        {loadingList && <p>Loading...</p>}
-        {!loadingList && reflections.length === 0 && (
-          <p className="text-[#4E5C4B]/70">Nothing saved yet.</p>
-        )}
-        {reflections.map((r) => (
-          <div
-            key={r.id}
-            className="p-4 bg-[#F7F1E9] border border-[#EBDCC4] rounded-lg"
-          >
-            <p className="whitespace-pre-wrap">{r.content}</p>
-            <div className="mt-3 flex justify-between items-center text-sm text-[#4E5C4B]/60">
-              <span>{new Date(r.created_at).toLocaleDateString()}</span>
-              <button
-                onClick={() => handleDelete(r.id)}
-                className="text-[#C57B57] hover:underline"
-              >
-                Delete
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {prompts.map((item) => (
+            <div
+              key={item.question}
+              className="card group hover:border-sage/50 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <p className="text-xs text-sage font-medium tracking-wide mb-3 uppercase">
+                {item.pillar}
+              </p>
+              <h2 className="text-olive font-medium text-lg mb-5 leading-snug">
+                {item.question}
+              </h2>
+              <button className="text-sm text-olive/80 group-hover:text-olive inline-flex items-center gap-1.5 transition-colors">
+                Write a response
+                <span>→</span>
               </button>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </main>
     </div>
   );
 }
