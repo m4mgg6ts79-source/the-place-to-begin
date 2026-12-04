@@ -1,105 +1,105 @@
-import Link from "next/link";
+"use client";
 
-const prompts = [
-  {
-    pillar: "Discover yourself",
-    question: "What is one value that feels especially important to you right now?",
-  },
-  {
-    pillar: "Build connections",
-    question: "Who in your life helps you feel more like yourself?",
-  },
-  {
-    pillar: "Find experiences",
-    question: "When was the last time you felt fully alive? What were you doing?",
-  },
-  {
-    pillar: "Explore your ambitions",
-    question: "If you could spend more time on one thing, what would it be?",
-  },
-  {
-    pillar: "Reconnect with the world",
-    question: "Where do you feel most at peace outdoors?",
-  },
-  {
-    pillar: "Look after yourself",
-    question: "What is one small way you could be kinder to yourself this week?",
-  },
-];
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+
+type Reflection = {
+  id: string;
+  content: string;
+  question: string | null;
+  created_at: string;
+};
 
 export default function ReflectPage() {
+  const [reflections, setReflections] = useState<Reflection[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const load = async () => {
+      const supabase = createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+
+      if (!user) {
+        setLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("reflections")
+        .select("id, content, question, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error(error);
+      } else {
+        setReflections(data || []);
+      }
+      setLoading(false);
+    };
+
+    load();
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
       <header className="border-b border-[#EBDCC4]/60 bg-[#F7F1E9]/90 backdrop-blur-md sticky top-0 z-20">
         <div className="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between">
-          <Link href="/dashboard" className="font-serif text-xl tracking-tight text-[#4E5C4B]">
+          <Link href="/dashboard" className="font-serif text-xl tracking-tight">
             The Place to Begin
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm">
-            <Link href="/dashboard" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
-              Dashboard
-            </Link>
-            <Link href="/reflect" className="text-[#4E5C4B] font-medium underline underline-offset-4">
-              Reflect
-            </Link>
-            <Link href="/activities" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
-              Activities
-            </Link>
-            <Link href="/community" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
-              Community
-            </Link>
-            <Link href="/progress" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
-              Progress
-            </Link>
+            <Link href="/dashboard" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4">Dashboard</Link>
+            <Link href="/reflect" className="text-[#4E5C4B] font-medium underline underline-offset-4">Reflect</Link>
+            <Link href="/activities" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4">Activities</Link>
+            <Link href="/community" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4">Community</Link>
+            <Link href="/progress" className="text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4">Progress</Link>
           </nav>
-          <div className="relative group">
-            <button className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
-              Menu
-            </button>
-            <div className="absolute right-0 top-full mt-2 w-48 bg-white/95 border border-[#EBDCC4] rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-30 py-2">
-              <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Dashboard</Link>
-              <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Reflect</Link>
-              <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Activities</Link>
-              <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Community</Link>
-              <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Progress</Link>
-              <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Profile</Link>
-            </div>
-          </div>
+          <Link href="/profile" className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B]">Profile</Link>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
-        <div className="max-w-2xl mb-12">
-          <h1 className="font-serif text-3xl sm:text-4xl text-[#4E5C4B] tracking-tight mb-3">
-            Reflect
-          </h1>
-          <p className="text-[#4E5C4B]/70 text-lg leading-relaxed">
-            Gentle prompts to help you notice what matters. Everything you write is private by default.
-          </p>
+      <main className="mx-auto max-w-3xl px-6 py-12 lg:py-16">
+        <div className="mb-10">
+          <h1 className="text-3xl sm:text-4xl font-serif text-[#4E5C4B] mb-2">Your reflections</h1>
+          <p className="text-[#4E5C4B]/70">Private notes from your journey.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {prompts.map((item) => (
-            <div
-              key={item.question}
-              className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-7 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
+        {loading ? (
+          <p className="text-[#4E5C4B]/60">Loading...</p>
+        ) : reflections.length === 0 ? (
+          <div className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-8 text-center">
+            <p className="text-[#4E5C4B]/70 mb-4">You haven’t saved any reflections yet.</p>
+            <Link
+              href="/reflect/write"
+              className="inline-flex px-5 py-2.5 bg-[#4E5C4B] text-[#F7F1E9] text-sm rounded-full hover:bg-[#3d4a3a]"
             >
-              <p className="text-xs uppercase tracking-widest text-[#ABBFA1] font-medium mb-3">
-                {item.pillar}
-              </p>
-              <h2 className="font-serif text-xl text-[#4E5C4B] leading-snug mb-5">
-                {item.question}
-              </h2>
-              <Link
-                href={`/reflect/write?q=${encodeURIComponent(item.question)}&pillar=${encodeURIComponent(item.pillar)}`}
-                className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] inline-flex items-center gap-1.5 transition-colors"
+              Write one
+            </Link>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {reflections.map((r) => (
+              <div
+                key={r.id}
+                className="bg-white/50 border border-[#EBDCC4] rounded-2xl p-6"
               >
-                Write a response
-                <span>→</span>
-              </Link>
-            </div>
-          ))}
-        </div>
+                {r.question && (
+                  <p className="text-sm text-[#ABBFA1] font-medium mb-2">{r.question}</p>
+                )}
+                <p className="text-[#4E5C4B] leading-relaxed whitespace-pre-wrap">{r.content}</p>
+                <p className="text-xs text-[#4E5C4B]/50 mt-4">
+                  {new Date(r.created_at).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
       </main>
     </div>
   );
