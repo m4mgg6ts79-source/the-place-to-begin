@@ -1,55 +1,113 @@
-import Nav from "@/components/Nav";
 import Link from "next/link";
 
-export default function Dashboard() {
+export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
-      <Nav />
+    <div className="min-h-screen bg-cream">
+      {/* Top nav */}
+      <header className="border-b border-border/40 bg-cream/95 backdrop-blur-sm sticky top-0 z-20">
+        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+          <Link href="/dashboard" className="text-olive font-medium text-lg">
+            The Place to Begin
+          </Link>
+          <nav className="hidden sm:flex items-center gap-7 text-sm text-muted">
+            <Link href="/dashboard" className="text-olive font-medium">Dashboard</Link>
+            <Link href="/reflect" className="hover:text-olive transition-colors">Reflect</Link>
+            <Link href="/activities" className="hover:text-olive transition-colors">Activities</Link>
+            <Link href="/community" className="hover:text-olive transition-colors">Community</Link>
+            <Link href="/progress" className="hover:text-olive transition-colors">Progress</Link>
+          </nav>
+          <Link href="/profile" className="text-sm text-muted hover:text-olive">
+            Profile
+          </Link>
+        </div>
+      </header>
 
-      <div className="max-w-6xl mx-auto px-6 py-12">
+      <main className="mx-auto max-w-6xl px-6 py-10 lg:py-14">
+        {/* Welcome */}
         <div className="mb-10">
-          <h1 className="text-4xl font-medium mb-2">Welcome back</h1>
-          <p className="text-lg text-[#5A5A5A]">One small step is enough for today.</p>
+          <h1 className="text-2xl sm:text-3xl text-olive font-medium mb-1">
+            Welcome back
+          </h1>
+          <p className="text-muted">Here’s a gentle place to begin today.</p>
         </div>
 
-        {/* Today’s invitation */}
-        <div className="bg-white p-8 rounded-3xl border border-[#E5D9C5] mb-10">
-          <p className="text-sm text-[#C57B57] font-medium mb-2">Today’s invitation</p>
-          <h2 className="text-2xl font-medium mb-4">What’s one thing that felt good recently?</h2>
-          <p className="text-[#5A5A5A] mb-6">It doesn’t have to be big. Just notice it.</p>
-          <Link href="/reflect" className="inline-block bg-[#4E5C4B] text-white px-6 py-3 rounded-full text-sm">
-            Reflect on this
-          </Link>
+        {/* Main grid: content + side panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
+          {/* Left column */}
+          <div className="space-y-6">
+            {/* Today’s invitation */}
+            <div className="card border-sage/30">
+              <p className="text-sm text-sage font-medium mb-2 tracking-wide">
+                Today’s invitation
+              </p>
+              <h2 className="text-olive text-xl font-medium mb-3 leading-snug">
+                What is one small thing that made you feel more like yourself this week?
+              </h2>
+              <p className="text-muted text-sm mb-6 leading-relaxed">
+                Take a few quiet minutes to notice. There’s no right answer — just an honest one.
+              </p>
+              <Link href="/reflect" className="btn-primary text-sm inline-flex">
+                Reflect on this
+              </Link>
+            </div>
+
+            {/* Quick actions grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <Link
+                href="/reflect"
+                className="card text-center hover:border-sage/50 transition-all hover:-translate-y-0.5"
+              >
+                <p className="text-olive font-medium mb-1">Reflect</p>
+                <p className="text-xs text-muted">Guided prompts</p>
+              </Link>
+              <Link
+                href="/activities"
+                className="card text-center hover:border-sage/50 transition-all hover:-translate-y-0.5"
+              >
+                <p className="text-olive font-medium mb-1">Activities</p>
+                <p className="text-xs text-muted">Small steps</p>
+              </Link>
+              <Link
+                href="/community"
+                className="card text-center hover:border-sage/50 transition-all hover:-translate-y-0.5"
+              >
+                <p className="text-olive font-medium mb-1">Community</p>
+                <p className="text-xs text-muted">Share & encourage</p>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right side panel */}
+          <aside className="space-y-5">
+            <div className="card">
+              <h3 className="text-olive font-medium mb-3">Your intention</h3>
+              <p className="text-sm text-muted leading-relaxed">
+                Take things one step at a time and notice what feels meaningful.
+              </p>
+            </div>
+
+            <div className="card">
+              <h3 className="text-olive font-medium mb-3">Recent progress</h3>
+              <ul className="space-y-3 text-sm text-muted">
+                <li className="flex items-start gap-2">
+                  <span className="text-sage mt-0.5">•</span>
+                  <span>Completed a short reflection</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-sage mt-0.5">•</span>
+                  <span>Tried a 10-minute outdoor walk</span>
+                </li>
+              </ul>
+              <Link
+                href="/progress"
+                className="inline-block mt-4 text-sm text-olive hover:underline"
+              >
+                View all →
+              </Link>
+            </div>
+          </aside>
         </div>
-
-        {/* Cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Link href="/reflect" className="block p-7 bg-white rounded-3xl border border-[#E5D9C5] hover:shadow-lg hover:-translate-y-1 transition">
-            <h3 className="text-xl font-medium mb-2">Reflect</h3>
-            <p className="text-[#5A5A5A] text-sm">Guided prompts to help you pause.</p>
-          </Link>
-
-          <Link href="/activities" className="block p-7 bg-white rounded-3xl border border-[#E5D9C5] hover:shadow-lg hover:-translate-y-1 transition">
-            <h3 className="text-xl font-medium mb-2">Activities</h3>
-            <p className="text-[#5A5A5A] text-sm">Small things you can try.</p>
-          </Link>
-
-          <Link href="/community" className="block p-7 bg-white rounded-3xl border border-[#E5D9C5] hover:shadow-lg hover:-translate-y-1 transition">
-            <h3 className="text-xl font-medium mb-2">Community</h3>
-            <p className="text-[#5A5A5A] text-sm">Share and encourage one another.</p>
-          </Link>
-
-          <Link href="/progress" className="block p-7 bg-white rounded-3xl border border-[#E5D9C5] hover:shadow-lg hover:-translate-y-1 transition">
-            <h3 className="text-xl font-medium mb-2">Progress</h3>
-            <p className="text-[#5A5A5A] text-sm">A quiet record of your steps.</p>
-          </Link>
-
-          <Link href="/profile" className="block p-7 bg-white rounded-3xl border border-[#E5D9C5] hover:shadow-lg hover:-translate-y-1 transition">
-            <h3 className="text-xl font-medium mb-2">Profile</h3>
-            <p className="text-[#5A5A5A] text-sm">Your space and preferences.</p>
-          </Link>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }
