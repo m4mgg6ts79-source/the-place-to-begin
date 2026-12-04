@@ -22,7 +22,7 @@ export default function Nav() {
         </button>
 
         {open && (
-          <div className="absolute right-0 top-12 w-48 bg-white border border-[#E5D9C5] rounded-xl shadow-xl py-2 z-50">
+          <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-[#E5D9C5] rounded-xl shadow-xl py-2 z-50">
             <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Dashboard</Link>
             <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Reflect</Link>
             <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Activities</Link>
