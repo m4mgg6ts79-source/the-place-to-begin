@@ -52,13 +52,18 @@ export default function ReflectPage() {
               Progress
             </Link>
           </nav>
-          <div className="flex items-center gap-5">
+          <div className="relative group">
             <button className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
               Menu
             </button>
-            <Link href="/dashboard" className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] hover:underline underline-offset-4 transition-all duration-200">
-              ← Back
-            </Link>
+            <div className="absolute right-0 top-full mt-2 w-48 bg-white/95 border border-[#EBDCC4] rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-30 py-2">
+              <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Dashboard</Link>
+              <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Reflect</Link>
+              <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Activities</Link>
+              <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Community</Link>
+              <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Progress</Link>
+              <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9] transition-colors">Profile</Link>
+            </div>
           </div>
         </div>
       </header>
@@ -85,10 +90,13 @@ export default function ReflectPage() {
               <h2 className="font-serif text-xl text-[#4E5C4B] leading-snug mb-5">
                 {item.question}
               </h2>
-              <button className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] inline-flex items-center gap-1.5 transition-colors">
+              <Link
+                href={`/reflect/write?q=${encodeURIComponent(item.question)}&pillar=${encodeURIComponent(item.pillar)}`}
+                className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B] inline-flex items-center gap-1.5 transition-colors"
+              >
                 Write a response
                 <span>→</span>
-              </button>
+              </Link>
             </div>
           ))}
         </div>
