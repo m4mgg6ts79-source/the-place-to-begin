@@ -1,85 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 
 export default function ReflectPage() {
-  const [response, setResponse] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const router = useRouter();
+  const [content, setContent] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [user, setUser] = useState<any>(null);
   const supabase = createClient();
+  const router = useRouter();
 
-  const prompt = "What is one small thing that made you feel more like yourself this week?";
+  useEffect(() => {
+    const getUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setUser(user);
+      if (!user) {
+        router.push("/login");
+      }
+    };
+    getUser();
+  }, [supabase, router]);
 
-  async function handleSave(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) {
-      router.push("/login");
-      return;
-    }
+  const handleSave = async () => {
+    if (!content.trim() || !user) return;
+    setSaving(true);
+    setMessage("");
 
     const { error } = await supabase.from("reflections").insert({
       user_id: user.id,
-      prompt,
-      response,
-      pillar: "discover",
+      content: content.trim(),
     });
 
     if (error) {
-      alert(error.message);
-      setLoading(false);
-      return;
+      console.error(error);
+      setMessage("Could not save. Try again.");
+    } else {
+      setMessage("Saved!");
+      setContent("");
     }
+    setSaving(false);
+  };
 
-    setSaved(true);
-    setLoading(false);
-    setTimeout(() => router.push("/dashboard"), 1200);
+  if (!user) {
+    return <div className="p-8 text-center">Loading...</div>;
   }
 
   return (
-    <div className="min-h-screen bg-cream">
-      <header className="border-b border-border/40 bg-cream/95">
-        <div className="mx-auto max-w-3xl px-6 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-olive font-medium">← Dashboard</Link>
-          <span className="text-sm text-muted">Reflect</span>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-2xl px-6 py-16">
-        <p className="text-sm text-sage font-medium mb-3 tracking-wide">Today’s invitation</p>
-        <h1 className="text-2xl sm:text-3xl text-olive font-medium mb-8 leading-snug">
-          {prompt}
-        </h1>
-
-        {saved ? (
-          <div className="text-center py-12">
-            <p className="text-olive text-lg">Saved. Well done for pausing.</p>
-          </div>
-        ) : (
-          <form onSubmit={handleSave} className="space-y-6">
-            <textarea
-              required
-              value={response}
-              onChange={(e) => setResponse(e.target.value)}
-              placeholder="Write whatever comes up…"
-              className="w-full min-h-[200px] p-5 rounded-2xl border border-border bg-white text-olive placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-sage/40"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-primary w-full sm:w-auto disabled:opacity-60"
-            >
-              {loading ? "Saving…" : "Save reflection"}
-            </button>
-          </form>
-        )}
-      </main>
+    <div className="max-w-2xl mx-auto p-6">
+      <h1 className="text-3xl font-bold text-[#4E5C4B] mb-6">Reflect</h1>
+      <textarea
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        placeholder="What’s on your mind today?"
+        className="w-full h-48 p-4 border border-[#EBDCC4] rounded-lg bg-[#F7F1E9] focus:outline-none focus:ring-2 focus:ring-[#C57B57]"
+      />
+      <button
+        onClick={handleSave}
+        disabled={saving || !content.trim()}
+        className="mt-4 px-6 py-3 bg-[#4E5C4B] text-white rounded-lg disabled:opacity-50"
+      >
+        {saving ? "Saving..." : "Save reflection"}
+      </button>
+      {message && <p className="mt-4 text-[#4E5C4B]">{message}</p>}
     </div>
   );
 }
