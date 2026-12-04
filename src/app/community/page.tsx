@@ -39,7 +39,7 @@ export default function CommunityPage() {
             <Link href="/dashboard" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Dashboard</Link>
             <Link href="/reflect" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Reflect</Link>
             <Link href="/activities" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Activities</Link>
-            <Link href="/community" className="font-medium">Community</Link>
+            <Link href="/community" className="text-base font-medium underline underline-offset-4">Community</Link>
             <Link href="/progress" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Progress</Link>
           </nav>
           <Link href="/dashboard" className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B]">
@@ -58,7 +58,6 @@ export default function CommunityPage() {
           </div>
         </div>
 
-        {/* Small share box */}
         <div className="bg-white/60 border border-[#EBDCC4] rounded-2xl p-4 mb-8 max-w-2xl">
           <textarea
             placeholder="What's on your mind?"

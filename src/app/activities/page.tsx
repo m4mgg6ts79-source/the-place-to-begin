@@ -50,7 +50,7 @@ export default function ActivitiesPage() {
           <nav className="hidden sm:flex items-center gap-7 text-sm text-[#4E5C4B]/80">
             <Link href="/dashboard" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Dashboard</Link>
             <Link href="/reflect" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Reflect</Link>
-            <Link href="/activities" className="font-medium drop-shadow-[0_1px_1px_rgba(78,92,75,0.25)]">Activities</Link>
+            <Link href="/activities" className="text-base font-medium underline underline-offset-4">Activities</Link>
             <Link href="/community" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Community</Link>
             <Link href="/progress" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Progress</Link>
           </nav>
