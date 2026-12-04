@@ -4,23 +4,39 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
+type Reflection = {
+  id: string;
+  content: string;
+  created_at: string;
+};
+
 export default function ReflectPage() {
   const [content, setContent] = useState("");
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [user, setUser] = useState<any>(null);
+  const [reflections, setReflections] = useState<Reflection[]>([]);
   const supabase = createClient();
   const router = useRouter();
 
   useEffect(() => {
-    const getUser = async () => {
+    const load = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       setUser(user);
       if (!user) {
         router.push("/login");
+        return;
       }
+
+      const { data } = await supabase
+        .from("reflections")
+        .select("id, content, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      setReflections(data || []);
     };
-    getUser();
+    load();
   }, [supabase, router]);
 
   const handleSave = async () => {
@@ -34,13 +50,26 @@ export default function ReflectPage() {
     });
 
     if (error) {
-      console.error(error);
       setMessage("Error: " + error.message);
     } else {
       setMessage("Saved!");
       setContent("");
+      // Refresh the list
+      const { data } = await supabase
+        .from("reflections")
+        .select("id, content, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+      setReflections(data || []);
     }
     setSaving(false);
+  };
+
+  const handleDelete = async (id: string) => {
+    const { error } = await supabase.from("reflections").delete().eq("id", id);
+    if (!error) {
+      setReflections(reflections.filter((r) => r.id !== id));
+    }
   };
 
   if (!user) {
@@ -50,11 +79,12 @@ export default function ReflectPage() {
   return (
     <div className="max-w-2xl mx-auto p-6">
       <h1 className="text-3xl font-bold text-[#4E5C4B] mb-6">Reflect</h1>
+
       <textarea
         value={content}
         onChange={(e) => setContent(e.target.value)}
         placeholder="What’s on your mind today?"
-        className="w-full h-48 p-4 border border-[#EBDCC4] rounded-lg bg-[#F7F1E9] focus:outline-none focus:ring-2 focus:ring-[#C57B57]"
+        className="w-full h-40 p-4 border border-[#EBDCC4] rounded-lg bg-[#F7F1E9] focus:outline-none focus:ring-2 focus:ring-[#C57B57]"
       />
       <button
         onClick={handleSave}
@@ -64,6 +94,30 @@ export default function ReflectPage() {
         {saving ? "Saving..." : "Save reflection"}
       </button>
       {message && <p className="mt-4 text-[#4E5C4B]">{message}</p>}
+
+      <div className="mt-10 space-y-4">
+        <h2 className="text-xl font-semibold text-[#4E5C4B]">Your reflections</h2>
+        {reflections.length === 0 && (
+          <p className="text-[#4E5C4B]/70">Nothing saved yet.</p>
+        )}
+        {reflections.map((r) => (
+          <div
+            key={r.id}
+            className="p-4 bg-[#F7F1E9] border border-[#EBDCC4] rounded-lg"
+          >
+            <p className="whitespace-pre-wrap">{r.content}</p>
+            <div className="mt-3 flex justify-between items-center text-sm text-[#4E5C4B]/60">
+              <span>{new Date(r.created_at).toLocaleDateString()}</span>
+              <button
+                onClick={() => handleDelete(r.id)}
+                className="text-[#C57B57] hover:underline"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
