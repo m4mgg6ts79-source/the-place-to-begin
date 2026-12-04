@@ -15,23 +15,23 @@ export default function Nav() {
 
       <div 
         className="relative"
+        onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
       >
         <button
-          onClick={() => setOpen(!open)}
           className="text-sm border border-[#4E5C4B] px-4 py-2 rounded-full"
         >
           Menu
         </button>
 
         {open && (
-          <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-[#E5D9C5] rounded-xl shadow-xl py-2 z-50">
-            <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Dashboard</Link>
-            <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Reflect</Link>
-            <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Activities</Link>
-            <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Community</Link>
-            <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Progress</Link>
-            <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]" onClick={() => setOpen(false)}>Profile</Link>
+          <div className="absolute right-0 top-full pt-1 w-48 bg-white border border-[#E5D9C5] rounded-xl shadow-xl py-2 z-50">
+            <Link href="/dashboard" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Dashboard</Link>
+            <Link href="/reflect" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Reflect</Link>
+            <Link href="/activities" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Activities</Link>
+            <Link href="/community" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Community</Link>
+            <Link href="/progress" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Progress</Link>
+            <Link href="/profile" className="block px-4 py-2 text-sm hover:bg-[#F7F1E9]">Profile</Link>
             <button
               onClick={async () => {
                 await supabase.auth.signOut();
