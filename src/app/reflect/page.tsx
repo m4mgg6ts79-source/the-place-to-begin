@@ -35,7 +35,7 @@ export default function ReflectPage() {
 
     if (error) {
       console.error(error);
-      setMessage("Could not save. Try again.");
+      setMessage("Error: " + error.message);
     } else {
       setMessage("Saved!");
       setContent("");
