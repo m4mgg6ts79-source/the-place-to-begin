@@ -1,25 +1,10 @@
 import Link from "next/link";
+import Header from "@/components/Header";
 
 export default function DashboardPage() {
   return (
     <div className="min-h-screen bg-[#F7F1E9] text-[#4E5C4B]">
-      <header className="border-b border-[#EBDCC4]/60 bg-[#F7F1E9]/90 backdrop-blur-md sticky top-0 z-20">
-        <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="font-serif text-xl tracking-tight">
-            The Place to Begin
-          </Link>
-          <nav className="hidden sm:flex items-center gap-7 text-sm text-[#4E5C4B]/80">
-            <Link href="/dashboard" className="text-base font-medium underline underline-offset-4">Dashboard</Link>
-            <Link href="/reflect" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Reflect</Link>
-            <Link href="/activities" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Activities</Link>
-            <Link href="/community" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Community</Link>
-            <Link href="/progress" className="hover:text-[#4E5C4B] hover:underline underline-offset-4">Progress</Link>
-          </nav>
-          <Link href="/profile" className="text-sm text-[#4E5C4B]/80 hover:text-[#4E5C4B]">
-            Profile
-          </Link>
-        </div>
-      </header>
+      <Header active="dashboard" />
 
       <main className="mx-auto max-w-6xl px-6 py-10 lg:py-14">
         <div className="mb-10">
